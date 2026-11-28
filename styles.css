@@ -48,7 +48,7 @@ smile-face {
 
 @media (max-width: 600px), (pointer: coarse) and (max-height: 600px) {
   .viewport-square > smile-face {
-    filter: blur(0.65px);
-    filter: blur(min(0.85px, 0.20cqw));
+    filter: blur(0.3px);
+    filter: blur(min(0.35px, 0.08cqw));
   }
 }
