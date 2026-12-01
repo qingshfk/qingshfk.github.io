@@ -1,0 +1,47 @@
+.viewport-stage { position: relative; overflow: clip; }
+.viewport-square > smile-face { position: relative; z-index: 2; }
+
+.pill-pair {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --pill-length: clamp(92px, 38vmin, 236px);
+  --pill-offset: min(29vmin, calc(50vw - var(--pill-length) * .32));
+  --pill-top: 78%;
+  --pill-angle: 27deg;
+}
+
+.pill-pair > .pill {
+  position: absolute;
+  top: var(--pill-top);
+  left: calc(50% + var(--pill-offset) * var(--side));
+  width: calc(var(--pill-length) * 92 / 224);
+  height: var(--pill-length);
+  transform: translate(-50%, -50%) rotate(calc(var(--pill-angle) * var(--side))) scaleX(calc(-1 * var(--side)));
+  --side: -1;
+  --glass-tint: 0deg;
+}
+
+.pill-pair > .pill--blue {
+  --side: 1;
+  --glass-tint: 218deg;
+}
+
+/* Remove the SVG from paint when WebGL takes over. The anchors stay measurable. */
+.pill-pair > .pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("./pill-glass.svg") center / contain no-repeat;
+  filter: hue-rotate(var(--glass-tint));
+}
+
+.viewport-square > .capsule-volumetrics {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.capsule-webgl-active .pill-pair > .pill::before { display: none; }
+.capsule-webgl-active .viewport-square > .capsule-volumetrics { visibility: visible; }
